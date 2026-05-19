@@ -4,7 +4,7 @@ object Constants {
     // ─── YouTube Music Backend (Render) ───────────────────────────────────────
     // After deploying to Render, paste your service URL here.
     // Format: "https://wavvy-ytmusic-api.onrender.com"
-    const val BASE_URL = "https://wavvy-ytmusic-api.onrender.com"
+    const val BASE_URL = "https://wavvy-music.onrender.com"
 
     // API Endpoints
     const val API_SEARCH         = "/search"
