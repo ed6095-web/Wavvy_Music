@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Search Fragment: Glass search bar + Tabs + Results -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/wavvy_bg"
+    android:orientation="vertical">
+
+    <!-- Search bar container -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="12dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Search"
+            android:textColor="@color/wavvy_text_primary"
+            android:textSize="24sp"
+            android:fontFamily="@font/poppins_bold"
+            android:layout_marginBottom="12dp"/>
+
+        <!-- Glass search bar -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:background="@drawable/search_bar_bg">
+
+            <ImageView
+                android:id="@+id/iv_search_icon"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="16dp"
+                android:src="@drawable/search_24px"
+                android:tint="@color/wavvy_text_secondary"
+                android:contentDescription="Search"/>
+
+            <EditText
+                android:id="@+id/et_search"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_toEndOf="@id/iv_search_icon"
+                android:layout_toStartOf="@id/iv_clear_search"
+                android:hint="@string/search_hint"
+                android:textColorHint="@color/wavvy_text_hint"
+                android:textColor="@color/wavvy_text_primary"
+                android:textSize="15sp"
+                android:fontFamily="@font/poppins_regular"
+                android:background="@android:color/transparent"
+                android:paddingStart="12dp"
+                android:paddingEnd="8dp"
+                android:inputType="text"
+                android:imeOptions="actionSearch"
+                android:maxLines="1"
+                android:singleLine="true"/>
+
+            <ImageView
+                android:id="@+id/iv_clear_search"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="16dp"
+                android:src="@drawable/baseline_clear_24"
+                android:tint="@color/wavvy_text_secondary"
+                android:visibility="gone"
+                android:contentDescription="Clear"/>
+        </RelativeLayout>
+    </LinearLayout>
+
+    <!-- Tab layout: Songs | Albums | Artists | Playlists -->
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/tab_layout"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:background="@color/wavvy_bg"
+        app:tabIndicatorColor="@color/wavvy_pink"
+        app:tabSelectedTextColor="@color/wavvy_text_primary"
+        app:tabTextColor="@color/wavvy_text_secondary"
+        app:tabIndicatorHeight="2dp"
+        app:tabMode="scrollable"
+        app:tabPaddingStart="16dp"
+        style="@style/WavvyTabLayout"/>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/wavvy_divider"/>
+
+    <!-- OVERLAPPING PANELS managed by visibility -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!-- ① HISTORY & SUGGESTIONS panel (shown when typing or idle with history) -->
+        <LinearLayout
+            android:id="@+id/suggestion_panel"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_suggestions"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:overScrollMode="never"
+                android:clipToPadding="false"
+                android:paddingBottom="16dp"/>
+        </LinearLayout>
+
+        <!-- ② EMPTY PROMPT (no history, nothing typed) -->
+        <LinearLayout
+            android:id="@+id/search_prompt_container"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:visibility="visible">
+
+            <ImageView
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:src="@drawable/search_24px"
+                android:tint="@color/wavvy_text_hint"
+                android:alpha="0.5"
+                android:contentDescription="Search"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/search_prompt"
+                android:textColor="@color/wavvy_text_secondary"
+                android:textSize="15sp"
+                android:fontFamily="@font/poppins_regular"
+                android:layout_marginTop="16dp"/>
+        </LinearLayout>
+
+        <!-- ③ RESULTS panel (shown after search completes) -->
+        <FrameLayout
+            android:id="@+id/search_results_container"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+
+            <!-- Shimmer while loading -->
+            <com.facebook.shimmer.ShimmerFrameLayout
+                android:id="@+id/shimmer_search"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone">
+                <include layout="@layout/shimmer_song_list"/>
+            </com.facebook.shimmer.ShimmerFrameLayout>
+
+            <!-- Results RecyclerView -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_search_results"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingTop="8dp"
+                android:clipToPadding="false"
+                android:overScrollMode="never"/>
+
+            <!-- No results state -->
+            <LinearLayout
+                android:id="@+id/no_results_container"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="😶"
+                    android:textSize="48sp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/no_results"
+                    android:textColor="@color/wavvy_text_secondary"
+                    android:textSize="16sp"
+                    android:fontFamily="@font/poppins_medium"
+                    android:layout_marginTop="12dp"/>
+            </LinearLayout>
+        </FrameLayout>
+
+    </FrameLayout>
+
+</LinearLayout>

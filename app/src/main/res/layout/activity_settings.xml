@@ -1,202 +1,124 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".activities.SettingsActivity"
-    android:fitsSystemWindows="true"
-    android:background="@color/background">
+    android:background="@color/wavvy_bg"
+    android:orientation="vertical"
+    android:fitsSystemWindows="true">
 
-    <LinearLayout
-        android:id="@+id/toolbar"
+    <!-- Top Bar -->
+    <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:padding="@dimen/_12sdp"
-        android:orientation="horizontal"
-        android:gravity="center_vertical">
+        android:padding="20dp">
 
-        <ImageView
-            android:layout_width="@dimen/_30sdp"
-            android:layout_height="@dimen/_30sdp"
-            android:src="@drawable/round_arrow_back_24"
-            android:onClick="backPress"
-            tools:ignore="UsingOnClickInXml" />
+        <ImageButton
+            android:id="@+id/btn_close_settings"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/round_keyboard_arrow_down_24"
+            android:rotation="90"
+            app:tint="@color/wavvy_icon"
+            android:layout_centerVertical="true" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Settings"
-            android:textColor="@color/textMain"
-            android:textSize="@dimen/_18sdp"
-            android:paddingHorizontal="@dimen/_12sdp" />
-
-    </LinearLayout>
-
-    <View
-        android:id="@+id/divider"
-        android:layout_width="match_parent"
-        android:layout_height="0.5dp"
-        android:background="@color/textSec"
-        app:layout_constraintTop_toBottomOf="@id/toolbar"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+            android:textColor="@color/wavvy_text_primary"
+            android:textSize="20sp"
+            android:fontFamily="@font/poppins_bold"
+            android:layout_centerInParent="true" />
+    </RelativeLayout>
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:fillViewport="true"
-        android:overScrollMode="never"
-        android:scrollbars="none"
-        app:layout_constraintTop_toBottomOf="@id/divider"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent">
+        android:layout_height="match_parent"
+        android:padding="20dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingVertical="@dimen/_8sdp"
             android:orientation="vertical">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Data-saving and offline"
-                android:paddingHorizontal="@dimen/_12sdp"
-                android:paddingVertical="@dimen/_4sdp"
-                android:textColor="@color/textMain"
-                android:textStyle="bold"
-                android:textSize="@dimen/_14sdp" />
+                android:text="Your Profile"
+                android:textColor="@color/wavvy_text_primary"
+                android:textSize="18sp"
+                android:fontFamily="@font/poppins_semibold"
+                android:layout_marginBottom="16dp" />
 
-            <com.harsh.shah.saavnmp3.utils.customview.MaterialCustomSwitch
-                android:id="@+id/download_over_cellular"
+            <!-- Name Input -->
+            <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:textHead="Downloads over cellular"
-                app:textOff="Download starts or continue only when you're connected to Wi-Fi."
-                app:textOn="Download starts or continue when you're connected to Wi-Fi or cellular."
-                app:checked="true" />
+                android:hint="Your Name"
+                app:hintTextColor="@color/wavvy_pink"
+                app:boxStrokeColor="@color/wavvy_pink"
+                android:textColorHint="@color/wavvy_text_secondary"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_marginBottom="16dp">
 
-            <com.harsh.shah.saavnmp3.utils.customview.MaterialCustomSwitch
-                android:id="@+id/high_quality_track"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:textHead="Stream tracks in high quality"
-                app:textOff="Stream tracks in low/medium quality when you're not connected to Wi-Fi."
-                app:textOn="Stream tracks in high quality when you're connected to Wi-Fi or cellular."
-                app:checked="true" />
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="0.2dp"
-                android:layout_marginVertical="@dimen/_8sdp"
-                android:background="@color/textSec" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Storage"
-                android:paddingHorizontal="@dimen/_12sdp"
-                android:paddingVertical="@dimen/_4sdp"
-                android:textColor="@color/textMain"
-                android:textStyle="bold"
-                android:textSize="@dimen/_14sdp" />
-
-            <com.harsh.shah.saavnmp3.utils.customview.MaterialCustomSwitch
-                android:id="@+id/store_in_cache"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:textHead="Store Track &amp; Album Data"
-                app:textOff="Will not store any details to cache. More Data Consumption."
-                app:textOn="Will store data to cache. Less Data Consumption. Helps when API Server is down."
-                app:checked="true" />
-
-            <TextView
-                android:id="@+id/clear_cache"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Clear All Cached data"
-                android:paddingHorizontal="@dimen/_12sdp"
-                android:paddingVertical="@dimen/_8sdp"
-                android:textColor="@color/textMain"
-                android:background="?attr/selectableItemBackground"
-                android:clickable="true"
-                android:focusable="true" />
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="0.2dp"
-                android:layout_marginVertical="@dimen/_8sdp"
-                android:background="@color/textSec" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Other"
-                android:paddingHorizontal="@dimen/_12sdp"
-                android:paddingVertical="@dimen/_4sdp"
-                android:textColor="@color/textMain"
-                android:textStyle="bold"
-                android:textSize="@dimen/_14sdp" />
-
-            <com.harsh.shah.saavnmp3.utils.customview.MaterialCustomSwitch
-                android:id="@+id/explicit"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:textHead="Allow explicit content"
-                app:textOff="No explicit content will be listed or played."
-                app:textOn="Explicit content (labelled as 18+) is playable."
-                app:checked="true" />
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="0.2dp"
-                android:layout_marginVertical="@dimen/_8sdp"
-                android:background="@color/textSec" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Theme"
-                android:paddingHorizontal="@dimen/_12sdp"
-                android:paddingVertical="@dimen/_4sdp"
-                android:textColor="@color/textMain"
-                android:textStyle="bold"
-                android:textSize="@dimen/_14sdp" />
-
-            <RadioGroup
-                android:id="@+id/theme_chip_group"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:paddingHorizontal="@dimen/_12sdp">
-
-                <com.google.android.material.radiobutton.MaterialRadioButton
-                    android:id="@+id/dark"
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_name"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Dark" />
+                    android:textColor="@color/wavvy_text_primary"
+                    android:fontFamily="@font/poppins_regular" />
+            </com.google.android.material.textfield.TextInputLayout>
 
-                <com.google.android.material.radiobutton.MaterialRadioButton
-                    android:id="@+id/light"
+            <!-- Genres Input -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Favorite Genres (e.g., Pop, Lo-fi)"
+                app:hintTextColor="@color/wavvy_pink"
+                app:boxStrokeColor="@color/wavvy_pink"
+                android:textColorHint="@color/wavvy_text_secondary"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_marginBottom="16dp">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_genres"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Light" />
+                    android:textColor="@color/wavvy_text_primary"
+                    android:fontFamily="@font/poppins_regular" />
+            </com.google.android.material.textfield.TextInputLayout>
 
-                <com.google.android.material.radiobutton.MaterialRadioButton
-                    android:id="@+id/system"
+            <!-- Singers Input -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Favorite Singers"
+                app:hintTextColor="@color/wavvy_pink"
+                app:boxStrokeColor="@color/wavvy_pink"
+                android:textColorHint="@color/wavvy_text_secondary"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_marginBottom="32dp">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_singers"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Follow System" />
+                    android:textColor="@color/wavvy_text_primary"
+                    android:fontFamily="@font/poppins_regular" />
+            </com.google.android.material.textfield.TextInputLayout>
 
-            </RadioGroup>
-
+            <!-- Save Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_save_settings"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="Save Profile"
+                android:fontFamily="@font/poppins_bold"
+                app:cornerRadius="12dp"
+                android:backgroundTint="@color/wavvy_pink" />
         </LinearLayout>
-
     </ScrollView>
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>

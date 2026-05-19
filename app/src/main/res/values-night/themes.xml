@@ -1,35 +1,15 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.Melotune" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
-        <item name="android:statusBarColor">@color/background</item>
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Night theme same as day — Wavvy is always dark -->
+    <style name="Theme.Wavvy" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/wavvy_purple</item>
+        <item name="colorSecondary">@color/wavvy_pink</item>
+        <item name="android:colorBackground">@color/wavvy_bg</item>
+        <item name="colorSurface">@color/wavvy_surface</item>
+        <item name="colorOnSurface">@color/wavvy_text_primary</item>
+        <item name="android:statusBarColor">@color/wavvy_status_bar</item>
+        <item name="android:navigationBarColor">@color/wavvy_bg</item>
         <item name="android:windowLightStatusBar">false</item>
-        <item name="android:navigationBarColor">@color/background</item>
-        <item name="android:windowLightNavigationBar">false</item>
-
-        <!-- Dark theme colors -->
-        <item name="colorPrimary">@color/spotify_green</item>
-        <item name="colorPrimaryVariant">@color/spotify_dark_green</item>
-        <item name="colorOnPrimary">@color/text_dark</item>
-
-        <item name="android:colorBackground">@color/background_dark</item>
-        <item name="colorOnBackground">@color/text_light</item>
-
-        <item name="colorSurface">@color/spotify_black</item>
-        <item name="colorOnSurface">@color/text_light</item>
-
-        <item name="colorAccent">@color/spotify_green</item>
-
-        <!-- Text colors -->
-        <item name="android:textColor">@color/text_light</item>
-        <item name="android:textColorSecondary">@color/text_secondary_dark</item>
-
-        <!-- Divider -->
-        <item name="android:divider">@color/divider_dark</item>
-
-        <item name="android:icon">@mipmap/ic_launcher_night</item>
-        <item name="android:roundIcon" tools:ignore="NewApi">@mipmap/ic_launcher_night_round</item>
+        <item name="android:windowBackground">@color/wavvy_bg</item>
     </style>
-
 </resources>

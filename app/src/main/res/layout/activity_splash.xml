@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/wavvy_bg"
+    android:gravity="center">
+
+    <!-- Logo container -->
+    <LinearLayout
+        android:id="@+id/logo_container"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:alpha="0">
+
+        <!-- Custom Wavvy Logo -->
+        <ImageView
+            android:id="@+id/iv_logo"
+            android:layout_width="200dp"
+            android:layout_height="200dp"
+            android:src="@drawable/wavvy_logo"
+            android:scaleType="fitCenter"
+            android:contentDescription="Wavvy Logo"/>
+    </LinearLayout>
+
+    <!-- Made by EASHAN -->
+    <TextView
+        android:id="@+id/tv_made_by"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="40dp"
+        android:text="Made by EASHAN"
+        android:textColor="@color/wavvy_text_secondary"
+        android:textSize="12sp"
+        android:fontFamily="@font/poppins_medium"
+        android:letterSpacing="0.1"
+        android:alpha="0"/>
+
+</RelativeLayout>

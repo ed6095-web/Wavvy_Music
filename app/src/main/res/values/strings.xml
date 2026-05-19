@@ -1,4 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Melotune</string>
-    <string name="app_license">MIT License\n\nCopyright (c) 2024 Harsh S Shah\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.</string>
+    <string name="app_name">Wavvy</string>
+    <string name="app_version">1.0.0</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_library">Library</string>
+
+    <!-- Home Screen -->
+    <string name="greeting_morning">Good Morning 🌅</string>
+    <string name="greeting_afternoon">Good Afternoon ☀️</string>
+    <string name="greeting_evening">Good Evening 🌙</string>
+    <string name="section_trending">Trending Now</string>
+    <string name="section_recommended">Recommended for You</string>
+    <string name="section_recent">Recently Played</string>
+    <string name="section_featured">Featured</string>
+    <string name="see_all">See All</string>
+
+    <!-- Search -->
+    <string name="search_hint">Songs, artists, albums…</string>
+    <string name="tab_songs">Songs</string>
+    <string name="tab_albums">Albums</string>
+    <string name="tab_artists">Artists</string>
+    <string name="tab_playlists">Playlists</string>
+    <string name="no_results">No results found</string>
+    <string name="search_prompt">Start typing to search music</string>
+
+    <!-- Library -->
+    <string name="liked_songs">Liked Songs</string>
+    <string name="my_playlists">My Playlists</string>
+    <string name="create_playlist">Create Playlist</string>
+    <string name="playlist_name_hint">Playlist name…</string>
+    <string name="create">Create</string>
+    <string name="cancel">Cancel</string>
+    <string name="library_empty">Your library is empty</string>
+    <string name="no_liked_songs">No liked songs yet</string>
+
+    <!-- Player -->
+    <string name="play">Play</string>
+    <string name="pause">Pause</string>
+    <string name="next">Next</string>
+    <string name="previous">Previous</string>
+    <string name="shuffle">Shuffle</string>
+    <string name="repeat">Repeat</string>
+    <string name="add_to_playlist">Add to Playlist</string>
+    <string name="like">Like</string>
+    <string name="unlike">Unlike</string>
+    <string name="download">Download</string>
+    <string name="share">Share</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_id">wavvy_playback</string>
+    <string name="notification_channel_name">Wavvy Music Playback</string>
+    <string name="notification_channel_desc">Controls for Wavvy music playback</string>
+
+    <!-- Errors -->
+    <string name="error_network">Network error. Please try again.</string>
+    <string name="error_playback">Playback error. Skipping…</string>
+    <string name="error_load">Failed to load. Check your connection.</string>
+
+    <!-- Splash -->
+    <string name="tagline">Feel Every Beat</string>
+
+    <!-- Misc -->
+    <string name="unknown_artist">Unknown Artist</string>
+    <string name="unknown_album">Unknown Album</string>
+    <string name="songs_count">%d songs</string>
 </resources>

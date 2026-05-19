@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="56dp"
+    android:background="?android:attr/selectableItemBackground"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp">
+
+    <!-- Icon: history clock or search magnifier -->
+    <ImageView
+        android:id="@+id/iv_suggestion_icon"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_centerVertical="true"
+        android:layout_alignParentStart="true"
+        android:src="@drawable/search_24px"
+        android:tint="#888888"
+        android:contentDescription="Suggestion" />
+
+    <!-- Suggestion text -->
+    <TextView
+        android:id="@+id/tv_suggestion_text"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_toEndOf="@id/iv_suggestion_icon"
+        android:layout_toStartOf="@id/iv_suggestion_fill"
+        android:layout_centerVertical="true"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="8dp"
+        android:textColor="#FFFFFF"
+        android:textSize="14sp"
+        android:fontFamily="@font/poppins_regular"
+        android:maxLines="1"
+        android:ellipsize="end" />
+
+    <!-- Arrow icon to fill search bar with this suggestion -->
+    <ImageView
+        android:id="@+id/iv_suggestion_fill"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_alignParentEnd="true"
+        android:layout_centerVertical="true"
+        android:src="@drawable/round_keyboard_arrow_down_24"
+        android:rotation="-135"
+        android:tint="#888888"
+        android:contentDescription="Fill"
+        android:padding="2dp" />
+
+</RelativeLayout>

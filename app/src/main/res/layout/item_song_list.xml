@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Song list item (vertical lists) -->
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="72dp"
+    android:background="?android:attr/selectableItemBackground"
+    android:paddingStart="4dp"
+    android:paddingEnd="4dp">
+
+    <!-- Album art -->
+    <ImageView
+        android:id="@+id/iv_list_song_art"
+        android:layout_width="52dp"
+        android:layout_height="52dp"
+        android:layout_alignParentStart="true"
+        android:layout_centerVertical="true"
+        android:background="@drawable/card_background"
+        android:scaleType="centerCrop"
+        android:contentDescription="Album Art"/>
+
+    <!-- 3-dot menu -->
+    <ImageButton
+        android:id="@+id/btn_song_more"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_alignParentEnd="true"
+        android:layout_centerVertical="true"
+        android:src="@drawable/more_vert_24px"
+        android:background="@android:color/transparent"
+        android:tint="@color/wavvy_text_secondary"
+        android:contentDescription="More"/>
+
+    <!-- Like button -->
+    <ImageButton
+        android:id="@+id/btn_song_like"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_toStartOf="@id/btn_song_more"
+        android:layout_centerVertical="true"
+        android:src="@drawable/favorite_outline_24px"
+        android:background="@android:color/transparent"
+        android:tint="@color/wavvy_text_secondary"
+        android:contentDescription="Like"/>
+
+    <!-- Song info -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_toEndOf="@id/iv_list_song_art"
+        android:layout_toStartOf="@id/btn_song_like"
+        android:layout_centerVertical="true"
+        android:orientation="vertical"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="8dp">
+
+        <TextView
+            android:id="@+id/tv_list_song_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Song Title"
+            android:textColor="@color/wavvy_text_primary"
+            android:textSize="14sp"
+            android:fontFamily="@font/poppins_medium"
+            android:maxLines="1"
+            android:ellipsize="end"/>
+
+        <TextView
+            android:id="@+id/tv_list_song_artist"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Artist"
+            android:textColor="@color/wavvy_text_secondary"
+            android:textSize="12sp"
+            android:fontFamily="@font/poppins_regular"
+            android:maxLines="1"
+            android:ellipsize="end"/>
+    </LinearLayout>
+</RelativeLayout>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Window background shown INSTANTLY before any activity code runs.
+     Using insets to center/shrink the logo — compatible with all API levels. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Solid dark background -->
+    <item android:drawable="@color/wavvy_bg" />
+
+    <!-- Logo centered with insets (works all API levels) -->
+    <item
+        android:top="220dp"
+        android:bottom="220dp"
+        android:left="80dp"
+        android:right="80dp"
+        android:drawable="@drawable/wavvy_logo" />
+</layer-list>

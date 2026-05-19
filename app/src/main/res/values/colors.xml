@@ -1,45 +1,64 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Wavvy Core Dark Palette -->
+    <color name="wavvy_bg">#0A0A0A</color>
+    <color name="wavvy_surface">#141414</color>
+    <color name="wavvy_card">#1A1A1A</color>
+    <color name="wavvy_card_elevated">#222222</color>
 
-    <color name="background">@color/background_light</color>
-    <color name="textMain">@color/text_dark</color>
-    <color name="textSec">@color/text_secondary_dark</color>
-    <color name="buttonBackground">@color/button_light</color>
-    <color name="dividerBackground">@color/divider_dark</color>
-    <color name="green">@color/spotify_light_green</color>
+    <!-- Gradient Accent: Purple → Pink -->
+    <color name="wavvy_purple">#7B2FBE</color>
+    <color name="wavvy_purple_mid">#A044D4</color>
+    <color name="wavvy_pink">#E91E8C</color>
+    <color name="wavvy_accent_start">#6C2BD9</color>
+    <color name="wavvy_accent_end">#E91E8C</color>
 
-    <!-- Primary colors -->
-    <color name="spotify_green">#1DB954</color> <!-- Spotify Green -->
-    <color name="spotify_black">#191414</color> <!-- Spotify Black -->
+    <!-- Text -->
+    <color name="wavvy_text_primary">#FFFFFF</color>
+    <color name="wavvy_text_secondary">#B3B3B3</color>
+    <color name="wavvy_text_hint">#666666</color>
 
-    <!-- Secondary colors -->
-    <color name="spotify_dark_green">#1DB954</color>
-    <color name="spotify_light_green">#1ED760</color>
+    <!-- UI Elements -->
+    <color name="wavvy_divider">#252525</color>
+    <color name="wavvy_icon">#CCCCCC</color>
+    <color name="wavvy_icon_active">#E91E8C</color>
+    <color name="wavvy_overlay">#80000000</color>
+    <color name="wavvy_shimmer_base">#1E1E1E</color>
+    <color name="wavvy_shimmer_highlight">#2E2E2E</color>
 
-    <color name="activity_main_cta_button">@color/textSec</color>
+    <!-- Bottom Nav -->
+    <color name="wavvy_nav_bg">#111111</color>
+    <color name="wavvy_nav_selected">#E91E8C</color>
+    <color name="wavvy_nav_unselected">#555555</color>
 
-    <!-- Background colors -->
-    <color name="background_dark">#121212</color>
-    <color name="background_light">#FAF9F6</color>
+    <!-- Mini Player -->
+    <color name="wavvy_mini_player_bg">#1C1C1C</color>
 
-    <!-- Text colors -->
-    <color name="text_light">#FAF9F6</color>
-    <color name="text_dark">#191414</color>
-    <color name="text_secondary_light">#B3B3B3</color>
-    <color name="text_secondary_dark">#3D3D3D</color>
+    <!-- Notification / status bar -->
+    <color name="wavvy_status_bar">#0A0A0A</color>
 
-    <!-- Divider and accent colors -->
-    <color name="divider_light">#E6E6E6</color>
-    <color name="divider_dark">#333333</color>
-
-    <!-- Button colors -->
-    <color name="button_dark">#1DB954</color>
-    <color name="button_light">#1DB954</color>
-    <color name="light_blue_400">#FF29B6F6</color>
-    <color name="light_blue_600">#FF039BE5</color>
-    <color name="gray_400">#FFBDBDBD</color>
-    <color name="gray_600">#FF757575</color>
-
+    <!-- Legacy compat names (used by existing code) -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="colorPrimary">#7B2FBE</color>
+    <color name="colorPrimaryDark">#0A0A0A</color>
+    <color name="colorAccent">#E91E8C</color>
+    <color name="colorBackground">#0A0A0A</color>
+    <color name="colorSurface">#141414</color>
+    <color name="colorOnSurface">#FFFFFF</color>
+    <color name="colorOnBackground">#FFFFFF</color>
+    <color name="colorSecondary">#E91E8C</color>
+    <color name="colorOnSecondary">#FFFFFF</color>
+    
+    <!-- More legacy colors used in old layouts -->
+    <color name="textMain">#FFFFFF</color>
+    <color name="textSub">#B3B3B3</color>
+    <color name="textSec">#808080</color>
+    <color name="background">#0A0A0A</color>
+    <color name="iconTint">#CCCCCC</color>
+    <color name="divider">#252525</color>
+    <color name="trans">#00000000</color>
+    <color name="spotify_black">#0A0A0A</color>
+    <color name="activity_main_cta_button">#FFFFFF</color>
     <color name="widget_transparent_75">#BFFFFFFF</color>
-
 </resources>

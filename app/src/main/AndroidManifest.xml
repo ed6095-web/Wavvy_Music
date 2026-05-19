@@ -1,142 +1,87 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.wavvy.music">
 
+    <!-- Permissions -->
     <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" /> <!-- To Save the track/songs to the external storage for offline use -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
-    <uses-permission
-        android:name="android.permission.READ_EXTERNAL_STORAGE"
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
         android:maxSdkVersion="32" />
-    <uses-permission
-        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
-        android:maxSdkVersion="32"
-        tools:ignore="ScopedStorage" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
 
     <application
-        android:name=".BaseApplicationClass"
+        android:name=".WavvyApplication"
         android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Wavvy"
+        android:usesCleartextTraffic="true"
+        android:networkSecurityConfig="@xml/network_security_config"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
-        android:icon="@mipmap/ic_launcher"
-        android:label="@string/app_name"
-        android:networkSecurityConfig="@xml/network_security_config"
-        android:requestLegacyExternalStorage="true"
-        android:roundIcon="@mipmap/ic_launcher_round"
-        android:supportsRtl="true"
-        android:theme="@style/Theme.Melotune"
-        android:usesCleartextTraffic="true"
         tools:targetApi="31">
 
+        <!-- Splash — LAUNCHER entry point -->
         <activity
-            android:name=".activities.DeepLinkingActivity"
-            android:exported="true">
-            <tools:validation testUrl="https://www.jiosaavn.com/artist/katrina-kaif-songs/GzitOgpaAM0__" />
-            <tools:validation testUrl="https://www.jiosaavn.com/featured/best-of-dance-hindi/qVvfieICUY5ieSJqt9HmOQ__" />
-            <tools:validation testUrl="https://www.jiosaavn.com/album/kantara-a-legend-chapter-1-hindi/ETr7Yvr8Oog_" />
-            <tools:validation testUrl="https://www.jiosaavn.com/song/rebel-song-from-kantara-a-legend-chapter-1-hindi/NCoDVxp1fGs" />
-
-            <intent-filter android:autoVerify="true">
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-
-                <data android:scheme="https" />
-
-                <data android:host="www.jiosaavn.com" />
-                <data android:host="jiosaavn.com" />
-
-                <data android:pathPattern="/song/.*" />
-                <data android:pathPattern="/album/.*" />
-                <data android:pathPattern="/featured/.*" />
-                <data android:pathPattern="/artist/.*" />
-            </intent-filter>
-        </activity>
-        <activity
-            android:name=".activities.DownloadManagerActivity"
-            android:exported="false" />
-        <activity
-            android:name=".activities.AboutActivity"
-            android:exported="false" />
-        <activity
-            android:name=".activities.SavedLibrariesActivity"
-            android:exported="false" />
-        <activity
-            android:name=".activities.SeeMoreActivity"
-            android:exported="false" />
-        <activity
-            android:name=".activities.SettingsActivity"
-            android:exported="false" />
-        <activity
-            android:name=".activities.SearchActivity"
-            android:exported="false" />
-        <activity
-            android:name=".activities.ArtistProfileActivity"
-            android:exported="false"
-            android:theme="@style/CustomTheme" />
-        <activity
-            android:name=".activities.MusicOverviewActivity"
-            android:exported="false" />
-        <activity
-            android:name=".activities.MainActivity"
-            android:exported="true">
+            android:name=".ui.activities.SplashActivity"
+            android:exported="true"
+            android:theme="@style/Theme.Wavvy.Splash"
+            android:screenOrientation="portrait">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Main Activity -->
         <activity
-            android:name=".activities.ListActivity"
-            android:exported="true" />
+            android:name=".ui.activities.MainActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"/>
 
+        <!-- Full Player Activity -->
+        <activity
+            android:name=".ui.activities.PlayerActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Wavvy.Player"/>
+
+        <!-- Settings Activity -->
+        <activity
+            android:name=".ui.activities.SettingsActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Wavvy.Player"/>
+
+        <!-- Song List Activity -->
+        <activity
+            android:name=".ui.activities.SongListActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Wavvy.Player"/>
+
+        <!-- Onboarding Activity -->
+        <activity
+            android:name=".ui.activities.OnboardingActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Wavvy.Player"/>
+
+        <!-- Music Service — foreground, media playback -->
         <service
-            android:name=".services.MusicService"
-            android:enabled="true"
-            android:foregroundServiceType="mediaPlayback" />
+            android:name=".player.MusicService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback"
+            android:stopWithTask="false"/>
 
-        <receiver
-            android:name=".services.NotificationReceiver"
-            android:enabled="true"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="prev" />
-                <action android:name="play" />
-                <action android:name="next" />
-            </intent-filter>
-        </receiver>
-
-        <meta-data
-            android:name="com.google.firebase.messaging.default_notification_icon"
-            android:resource="@mipmap/ic_launcher" />
-        <meta-data
-            android:name="com.google.firebase.messaging.default_notification_color"
-            android:resource="@color/spotify_green" />
-
-        <service
-            android:name=".services.FirebaseNotificationService"
-            android:exported="false">
-            <intent-filter>
-                <action android:name="com.google.firebase.MESSAGING_EVENT" />
-            </intent-filter>
-        </service>
-
-        <receiver
-            android:name=".widgets.WidgetPlayerProvider"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/widget_player_info" />
-        </receiver>
-        <receiver
-            android:name=".widgets.WidgetControlReceiver"
-            android:exported="true" />
     </application>
-
 </manifest>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Genre/Singer card item for onboarding grid -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="72dp"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:background="@drawable/card_background"
+    android:padding="12dp">
+
+    <!-- Emoji/Icon placeholder -->
+    <TextView
+        android:id="@+id/tv_genre_emoji"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:gravity="center"
+        android:textSize="24sp"
+        android:background="@drawable/bg_play_circle" />
+
+    <TextView
+        android:id="@+id/tv_genre_name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:textColor="#FFFFFF"
+        android:textSize="15sp"
+        android:fontFamily="@font/poppins_medium"
+        android:layout_marginStart="12dp" />
+
+    <!-- Checkmark when selected -->
+    <ImageView
+        android:id="@+id/iv_genre_check"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:src="@drawable/round_done_24"
+        android:tint="@color/wavvy_pink"
+        android:visibility="gone"
+        android:contentDescription="Selected" />
+
+</LinearLayout>

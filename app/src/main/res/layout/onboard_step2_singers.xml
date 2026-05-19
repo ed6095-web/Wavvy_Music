@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Step 2: Singer selection -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Favourite Singers"
+        android:textColor="#FFFFFF"
+        android:textSize="24sp"
+        android:fontFamily="@font/poppins_bold"
+        android:layout_marginBottom="4dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Search or pick from popular artists"
+        android:textColor="@color/wavvy_text_secondary"
+        android:textSize="13sp"
+        android:fontFamily="@font/poppins_regular"
+        android:layout_marginBottom="16dp" />
+
+    <!-- Search bar -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:background="@drawable/search_bar_bg"
+        android:layout_marginBottom="16dp">
+
+        <ImageView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="14dp"
+            android:src="@drawable/search_24px"
+            android:tint="@color/wavvy_text_secondary"
+            android:contentDescription="Search" />
+
+        <EditText
+            android:id="@+id/et_singer_search"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginStart="44dp"
+            android:layout_marginEnd="8dp"
+            android:hint="Search singer..."
+            android:textColorHint="@color/wavvy_text_hint"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:background="@android:color/transparent"
+            android:imeOptions="actionDone"
+            android:inputType="text" />
+    </RelativeLayout>
+
+    <!-- Selected singers chips -->
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/chip_group_selected_singers"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp" />
+
+    <!-- Popular singers label -->
+    <TextView
+        android:id="@+id/tv_popular_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Popular Artists"
+        android:textColor="@color/wavvy_text_secondary"
+        android:textSize="12sp"
+        android:fontFamily="@font/poppins_semibold"
+        android:letterSpacing="0.08"
+        android:layout_marginBottom="8dp" />
+
+    <!-- Grid of popular singers -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_popular_singers"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:overScrollMode="never" />
+
+</LinearLayout>
